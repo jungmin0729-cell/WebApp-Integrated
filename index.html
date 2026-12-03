@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>웹 앱 실습 모음</title>
+  <meta name="description" content="경복궁 탐방 앱, 서울 길찾기, 지역별 날씨 앱 실습 모음">
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #1d2430;
+      --muted: #637083;
+      --border: #dde3ec;
+      --shadow: 0 6px 24px rgba(30, 45, 70, .08);
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11161e; --card: #1a212c; --text: #e9eef6;
+        --muted: #9aa7b8; --border: #2b3544; --shadow: 0 6px 24px rgba(0, 0, 0, .35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px 40px; }
+
+    header { margin-bottom: 32px; }
+    header h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -.5px; }
+    header p { margin: 0; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* 카드 전체가 링크 */
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .banner {
+      height: 120px;
+      display: grid;
+      place-items: center;
+      font-size: 3.2rem;
+      background: var(--banner);
+    }
+    .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .num { font-size: .78rem; font-weight: 700; color: var(--accent); letter-spacing: .5px; }
+    .body h2 { margin: 4px 0 8px; font-size: 1.25rem; }
+    .body p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .tags li {
+      font-size: .75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .open {
+      margin-top: auto;
+      align-self: flex-start;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    /* 앱별 색상 */
+    .kg      { --accent: #b5472f; --banner: linear-gradient(135deg, #f6d9c9, #e9a98c); }
+    .map     { --accent: #0876df; --banner: linear-gradient(135deg, #d4e8fb, #8fc0f0); }
+    .weather { --accent: #2f8f6f; --banner: linear-gradient(135deg, #d7f1e6, #8fd4b8); }
+
+    footer { margin-top: 40px; text-align: center; font-size: .82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>웹 앱 실습 모음</h1>
+      <p>카드를 클릭하면 각 앱이 열립니다.</p>
+    </header>
+
+    <section class="grid" aria-label="앱 목록">
+      <a class="card kg" href="경복궁앱\KG.html">
+        <div class="banner" aria-hidden="true">🏯</div>
+        <div class="body">
+          <span class="num">APP 01</span>
+          <h2>경복궁 문화유산 탐방 앱</h2>
+          <p>궁궐 소개, 영상·음악 재생, 사진 갤러리 팝업으로 구성된 모바일 앱입니다.</p>
+          <ul class="tags">
+            <li>jQuery Mobile</li><li>audio · video</li><li>갤러리 팝업</li>
+          </ul>
+          <span class="open">앱 열기 →</span>
+        </div>
+      </a>
+
+      <a class="card map" href="Seoul_GoogleMaps_GPS_Navigation.html\Seoul_GoogleMaps_GPS_Navigation.html">
+        <div class="banner" aria-hidden="true">🗺️</div>
+        <div class="body">
+          <span class="num">APP 02</span>
+          <h2>서울 길찾기</h2>
+          <p>Google 지도 위에서 장소 검색, 현재 위치(GPS), 이동 수단별 경로 안내를 제공합니다.</p>
+          <ul class="tags">
+            <li>Google Maps API</li><li>Geolocation</li><li>경로 탐색</li>
+          </ul>
+          <span class="open">앱 열기 →</span>
+        </div>
+      </a>
+
+      <a class="card weather" href="weather_step06\weather-app-integrated.html">
+        <div class="banner" aria-hidden="true">⛅</div>
+        <div class="body">
+          <span class="num">APP 03</span>
+          <h2>지역별 날씨</h2>
+          <p>현재 날씨, 24시간 기온 그래프, 7일 예보와 도시 검색·즐겨찾기를 지원합니다.</p>
+          <ul class="tags">
+            <li>Open-Meteo API</li><li>SVG 그래프</li><li>localStorage</li>
+          </ul>
+          <span class="open">앱 열기 →</span>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      © 2026 웹 앱 실습 · 날씨 데이터 Open-Meteo.com (CC BY 4.0)
+    </footer>
+  </main>
+</body>
+</html>
